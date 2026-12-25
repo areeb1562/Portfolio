@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Design tokens: change colors, fonts and type sizes here. */
+@theme {
+  --color-paper: #f3eced;
+  /* page background */
+  --color-ink: #111111;
+  /* text, dark sections */
+  --color-muted: #6b6364;
+  /* secondary text */
+  --color-line: #d6cdd0;
+  /* dividers */
+  --color-placeholder: #e6dcde;
+  /* behind images while they load */
+
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+
+  /* Fluid type scale: text-caption, text-heading, text-display. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.08em;
+  --text-heading: clamp(2rem, 1.25rem + 3vw, 4rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.03em;
+  --text-display: clamp(2.75rem, 1.5rem + 6vw, 7.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Underline that draws in from the left on hover and leaves to the right. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.6s var(--ease-out-expo);
+
+  &:hover,
+  &:focus-visible {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-line) var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Smooth scrolling (Lenis, see scrollAnimations.js). Lenis does the easing,
+     so the browser's own smooth scroll is turned off while it runs. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  /* Add data-lenis-prevent to boxes that scroll on their own (code, modals). */
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  /* Focus ring stays visible on the dark sections. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  /* Hidden until GSAP reveals it. Only when JS runs (see index.html). */
+  .js [data-reveal] {
+    visibility: hidden;
+  }
+
+  /* Lock scroll during preloader + hero image zoom-out. */
+  html.is-preloading,
+  html.is-preloading body {
+    overflow: hidden !important;
+    height: 100dvh;
+    touch-action: none;
+  }
+
+  /*
+    Word masks made by the "words" reveal (src/scripts/scrollAnimations.js).
+    Extra room so letter edges and descenders (g, y, p) aren't clipped; the
+    negative margins cancel it, so the layout doesn't move.
+  */
+  .split-word-mask {
+    padding-inline: 0.1em;
+    margin-inline: -0.1em;
+    padding-block-end: 0.1em;
+    margin-block-end: -0.1em;
+  }
+}
+
+@layer components {
+
+  /*
+    Pill button: on hover its colors invert, filling from the bottom up.
+    Each variant sets --btn-bg and --btn-fg.
+  */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.875rem 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--btn-fg);
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 9999px;
+    transition: color 0.6s var(--ease-out-expo);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--btn-fg);
+      transform: translateY(101%);
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--btn-bg);
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
+    }
+  }
+
+  /* Dark button. Use on light backgrounds. */
+  .btn-brand {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+  }
+
+  /* Light button. Use on the dark sections. */
+  .btn-light {
+    --btn-bg: var(--color-paper);
+    --btn-fg: var(--color-ink);
+  }
+
+  /* Subtle grainy retro film treatment for project imagery. */
+  .retro-grain {
+    position: relative;
+  }
+
+  .retro-grain img {
+    filter: contrast(1.06) saturate(0.82) sepia(0.08);
+  }
+
+  .retro-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* Tactile grainy retro paper surface for the contact modal. */
+  .retro-paper-grain {
+    position: relative;
+    background-color: #efe6e8;
+  }
+
+  .retro-paper-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+}

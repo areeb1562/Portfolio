@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+
+  <title>Areeb Basheer | Data Scientist &amp; Developer</title>
+  <meta name="keywords"
+    content="Areeb Basheer, Data Scientist, Retail Data Analyst, ERPNext, Flutter, Python, SQL, Power BI" />
+  <meta name="description"
+    content="Areeb Basheer | Data Scientist, Retail Data Analyst & Software Developer with 4+ years across UAE, Saudi Arabia, and India." />
+
+  <!-- Marks that JS is available, so reveal animations can hide content before they run -->
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,400&display=swap" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+
+<body class="bg-paper font-sans text-ink antialiased md:text-lg" id="top">
+  <!-- **** Editorial Preloader **** -->
+  <div id="preloader"
+    class="fixed inset-0 z-50 flex flex-col justify-between bg-paper px-5 py-6 sm:px-8 sm:py-8 md:px-10 md:py-12 lg:px-12"
+    aria-hidden="true">
+    <div id="preloaderTop" class="flex items-center justify-between gap-4 text-lg uppercase sm:text-2xl md:text-3xl">
+      <span class="font-bold tracking-[-0.03em]">Areeb Basheer</span>
+      <span class="font-medium tracking-[-0.02em] text-muted">Portfolio</span>
+    </div>
+
+    <div id="preloaderBottom" class="space-y-4">
+      <div class="flex items-end justify-between gap-4">
+        <span class="font-serif text-xl leading-none italic text-muted sm:text-2xl md:text-3xl">Loading</span>
+        <span id="preloaderCount" class="text-5xl font-bold tracking-[-0.04em] tabular-nums md:text-7xl">00</span>
+      </div>
+      <div class="h-px w-full overflow-hidden bg-line">
+        <div id="preloaderBar" class="h-full w-0 bg-ink"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- **** Hero Section **** -->
+  <section id="hero"
+    class="flex min-h-svh flex-col justify-between px-6 pt-8 pb-8 md:px-10 md:pt-12 lg:px-12 lg:pt-14 lg:pb-10">
+    <!-- Top Bar: Full-Bleed Huge Editorial Name + Get in Touch -->
+    <div class="flex w-full flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6" data-reveal-group>
+      <h1 class="text-[clamp(2.6rem,9vw,8.5rem)] leading-[0.86] font-bold tracking-[-0.05em] uppercase"
+        data-reveal="hero-title">
+        AREEB BASHEER
+      </h1>
+      <div class="flex shrink-0 items-center pt-1 text-xs font-medium tracking-wider uppercase md:text-sm"
+        data-reveal="hero-cta">
+        <button type="button" data-gmail-btn class="link-underline inline-flex cursor-pointer items-center gap-2">
+          <span>Get in Touch</span>
+          <span aria-hidden="true">→→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Editorial Split: Vertically Centered Serif Disciplines + Landscape Image -->
+    <div class="mt-12 grid w-full items-center gap-8 md:mt-16 md:grid-cols-12 md:gap-8 lg:mt-20" data-reveal-group>
+      <!-- Left: Left-Aligned, Vertically Centered Serif Disciplines -->
+      <div class="md:col-span-6" data-reveal="about-text">
+        <ul class="font-serif text-[clamp(1.65rem,2.9vw,3.15rem)] leading-[1.12] font-[350] tracking-[-0.02em]">
+          <li>Data Science</li>
+          <li>Data Analyst</li>
+          <li>ERP</li>
+          <li>Software Development</li>
+        </ul>
+      </div>
+
+      <!-- Right: Hero Image (16:10 Ratio) -->
+      <div id="heroImageBox" class="retro-grain overflow-hidden bg-placeholder md:col-span-6" data-reveal="about-image">
+        <img class="aspect-16/10 w-full object-cover object-[50%_40%]" src="/assets/img-hero.webp"
+          alt="Areeb Basheer workspace visual" width="1600" height="1000" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+  <!-- /END Hero Section -->
+
+  <!-- **** About Section **** -->
+  <section id="about" class="px-6 py-24 md:px-10 lg:px-16 lg:py-40">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+        <h2 class="text-caption uppercase lg:col-span-3" data-reveal="section-label">
+          <span class="text-muted">(01)</span> About me
+        </h2>
+        <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+          <span data-exp-years>4+</span> years turning messy retail data,
+          audits, and business workflows into reliable systems.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-10 md:grid-cols-12 md:gap-8 lg:mt-24" data-reveal-group>
+        <div class="retro-grain overflow-hidden bg-placeholder md:col-span-5 lg:col-span-4 lg:col-start-4"
+          data-reveal="about-image">
+          <img class="aspect-4/5 w-full object-cover object-center" src="/assets/img-about.webp" alt="Areeb Basheer"
+            width="1200" height="1500" loading="lazy" />
+        </div>
+        <div class="flex flex-col items-start gap-6 md:col-span-7 md:self-end lg:col-span-4 lg:col-start-9"
+          data-reveal="about-text">
+          <p class="text-muted">
+            Experienced in Power BI reporting, Advanced Excel, Google Sheets
+            Apps Script automation, Warehouse Management Systems (WMS), sales
+            forecasting, and physical stock audits up to 24M AED across 16
+            retail stores.
+          </p>
+          <p class="text-muted">
+            Currently at Lyseibug building internal AI chatbots, custom
+            Flutter &amp; SQL retail applications, ERPNext &amp; HRMS
+            deployments, and responsive web systems.
+          </p>
+          <a class="btn btn-brand mt-2" href="assets/resume.pdf" target="_blank" rel="noreferrer">
+            View Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- /END About Section -->
+
+  <!-- **** Experience Section **** -->
+  <section id="experience" class="px-6 pb-8 md:px-10 lg:px-16 lg:pb-12">
+    <div class="mx-auto max-w-7xl border-t border-line pt-24 lg:pt-40">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+        <h2 class="text-caption uppercase lg:col-span-3" data-reveal="section-label">
+          <span class="text-muted">(02)</span> Experience
+        </h2>
+        <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+          From 24M AED retail audits in the UAE to AI chatbots and ERP systems.
+        </p>
+      </div>
+
+      <div class="mt-16 divide-y divide-line border-t border-line lg:mt-24">
+        <!-- Role 1 -->
+        <article class="grid gap-6 py-10 lg:grid-cols-12 lg:gap-8 lg:py-12" data-reveal-group>
+          <div class="lg:col-span-4" data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">05/2025 – Present</p>
+            <h3 class="mt-2 text-2xl/tight font-medium tracking-tight">
+              Data Scientist &amp; Software Developer
+            </h3>
+            <p class="mt-1 text-muted">Lyseibug — India</p>
+          </div>
+          <ul class="space-y-3 text-muted lg:col-span-7 lg:col-start-6" data-reveal="project-text">
+            <li>
+              <strong class="font-medium text-ink">Retail Sales &amp; Inventory Analysis:</strong>
+              Analyzed daily sales and stock data for retail companies to spot
+              slow-moving items, adjust reorder levels, and reduce stockouts.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">Internal Company Chatbot:</strong>
+              Built an AI chatbot connected to internal company records so
+              staff could get quick answers on operations and sales without
+              waiting on manual reports.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">POS Systems &amp; Retail Apps:</strong>
+              Built custom retail and Point-of-Sale (POS) applications using
+              Flutter and SQL to streamline billing, inventory sync, and
+              store-level operations.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">ERPNext, HRMS &amp; Client Support:</strong>
+              Handled setup, configuration, and ongoing technical support for
+              ERPNext and HRMS systems for retail clients in the UAE and Saudi
+              Arabia.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">Website &amp; UI Work:</strong>
+              Built and maintained responsive websites and user interfaces using
+              HTML, CSS, and JavaScript for multiple companies.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="grid gap-6 py-10 lg:grid-cols-12 lg:gap-8 lg:py-12" data-reveal-group>
+          <div class="lg:col-span-4" data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">02/2023 – 05/2025</p>
+            <h3 class="mt-2 text-2xl/tight font-medium tracking-tight">
+              Data Analyst
+            </h3>
+            <p class="mt-1 text-muted">Grand Hypermarkets — UAE</p>
+          </div>
+          <ul class="space-y-3 text-muted lg:col-span-7 lg:col-start-6" data-reveal="project-text">
+            <li>
+              <strong class="font-medium text-ink">Power BI Reporting:</strong>
+              Built and updated Power BI reports tracking daily store sales,
+              product margins, shrinkage, and stock levels across branches.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">Excel &amp; Google Sheets Automation:</strong>
+              Ran detailed sales and stock variance checks in Excel and wrote
+              Google Apps Script automations to cut down repetitive manual
+              reporting.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">WMS &amp; Inventory Control:</strong>
+              Managed daily warehouse stock movements, goods-inward checks,
+              and replenishment workflows using WMS and GOLD software.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">Store &amp; Warehouse Stock Audits:</strong>
+              Audited 16 retail stores and central warehouse stock worth up to
+              24M AED, tracking down and resolving inventory mismatches.
+            </li>
+            <li>
+              <strong class="font-medium text-ink">Sales Forecasting:</strong>
+              Built sales forecasting models and reviewed customer buying
+              patterns to help teams plan stock orders and promotions.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="grid gap-6 py-10 lg:grid-cols-12 lg:gap-8 lg:py-12" data-reveal-group>
+          <div class="lg:col-span-4" data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">07/2022 – 02/2023</p>
+            <h3 class="mt-2 text-2xl/tight font-medium tracking-tight">
+              Data Science Intern
+            </h3>
+            <p class="mt-1 text-muted">Techolas Technologies — India</p>
+          </div>
+          <ul class="space-y-3 text-muted lg:col-span-7 lg:col-start-6" data-reveal="project-text">
+            <li>
+              Built predictive machine learning models and cleaned and
+              analyzed business datasets to support client reporting.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- /END Experience Section -->
+
+  <!-- **** Projects Section **** -->
+  <section id="projects" class="px-6 pb-24 md:px-10 lg:px-16 lg:pb-40">
+    <div class="mx-auto max-w-7xl border-t border-line pt-24 lg:pt-40">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+        <h2 class="text-caption uppercase lg:col-span-3" data-reveal="section-label">
+          <span class="text-muted">(03)</span> Projects
+        </h2>
+        <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+          A selection of recent work, from idea to deploy.
+        </p>
+      </div>
+
+      <div class="mt-16 space-y-24 lg:mt-24 lg:space-y-40">
+        <!-- Project 1 -->
+        <article class="group/project grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal-group>
+          <a class="retro-grain group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+            href="https://github.com/areeb1562" target="_blank" rel="noreferrer" data-reveal="project-image">
+            <img
+              class="aspect-16/10 w-full object-cover object-center transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+              src="/assets/image-chat.webp" width="1600" height="1000"
+              alt="Unified Multi-Platform Chat Application screenshot" loading="lazy" />
+          </a>
+          <div
+            class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
+            data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">2025</p>
+            <h3 class="text-3xl/tight font-medium tracking-tight">
+              Unified Multi-Platform Chat Application
+            </h3>
+            <p class="text-muted">
+              Built a single messaging application connecting WhatsApp,
+              Instagram, Telegram, and Facebook so all messages can be read and
+              answered in one unified place.
+            </p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+              <li>WhatsApp</li>
+              <li>Telegram</li>
+              <li>Instagram</li>
+              <li>Facebook</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-6">
+              <a class="btn btn-brand" href="https://github.com/areeb1562" target="_blank" rel="noreferrer">Source
+                Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- /END Project -->
+
+        <!-- Project 2 -->
+        <article class="group/project grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal-group>
+          <a class="retro-grain group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+            href="https://github.com/areeb1562" target="_blank" rel="noreferrer" data-reveal="project-image">
+            <img
+              class="aspect-16/10 w-full object-cover object-center transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+              src="/assets/image-dock.webp" width="1600" height="1000" alt="Smart Control Dock screenshot"
+              loading="lazy" />
+          </a>
+          <div
+            class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
+            data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">2025</p>
+            <h3 class="text-3xl/tight font-medium tracking-tight">
+              Smart Control Dock
+            </h3>
+            <p class="text-muted">
+              Created a desktop companion dock that lets an Android device
+              control per-app PC volume, monitor brightness, and quick desktop
+              shortcuts seamlessly.
+            </p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+              <li>Flutter</li>
+              <li>.NET</li>
+              <li>Desktop</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-6">
+              <a class="btn btn-brand" href="https://github.com/areeb1562" target="_blank" rel="noreferrer">Source
+                Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- /END Project -->
+
+        <!-- Project 3 -->
+        <article class="group/project grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal-group>
+          <a class="retro-grain group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+            href="https://github.com/areeb1562/Nebula-Launcher" target="_blank" rel="noreferrer"
+            data-reveal="project-image">
+            <img
+              class="aspect-16/10 w-full object-cover object-center transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+              src="/assets/image-dock.webp" width="1600" height="1000" alt="Big TV Mode screenshot" loading="lazy" />
+          </a>
+          <div
+            class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
+            data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">2026</p>
+            <h3 class="text-3xl/tight font-medium tracking-tight">
+              Big TV Mode
+            </h3>
+            <p class="text-muted">
+              Built a Windows desktop interface for controlling and browsing a
+              PC and opening any file on the system with gamepad navigation,
+              also working as a launcher for Steam, Epic, and emulator
+              games with SQLite storage.
+            </p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+              <li>Flutter</li>
+              <li>SQLite</li>
+              <li>Windows</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-6">
+              <a class="btn btn-brand" href="https://github.com/areeb1562/Nebula-Launcher" target="_blank"
+                rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- /END Project -->
+
+        <!-- Project 4 -->
+        <article class="group/project grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal-group>
+          <a class="retro-grain group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+            href="https://github.com/areeb1562" target="_blank" rel="noreferrer" data-reveal="project-image">
+            <img
+              class="aspect-16/10 w-full object-cover object-center transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+              src="/assets/image-toxic.webp" width="1600" height="1000" alt="Comment Toxicity Finder screenshot"
+              loading="lazy" />
+          </a>
+          <div
+            class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
+            data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">2024</p>
+            <h3 class="text-3xl/tight font-medium tracking-tight">
+              Comment Toxicity Finder
+            </h3>
+            <p class="text-muted">
+              Trained a Bi-LSTM deep learning model to flag toxic comments,
+              threats, insults, and hate speech, paired with an interactive
+              web interface built using Gradio.
+            </p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+              <li>Python</li>
+              <li>Bi-LSTM</li>
+              <li>Deep Learning</li>
+              <li>Gradio</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-6">
+              <a class="btn btn-brand" href="https://github.com/areeb1562" target="_blank" rel="noreferrer">Source
+                Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- /END Project -->
+
+        <!-- Project 5 -->
+        <article class="group/project grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal-group>
+          <a class="retro-grain group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+            href="https://github.com/areeb1562" target="_blank" rel="noreferrer" data-reveal="project-image">
+            <img
+              class="aspect-16/10 w-full object-cover object-center transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+              src="/assets/image-laptop.webp" width="1600" height="1000" alt="Laptop Price Finder screenshot"
+              loading="lazy" />
+          </a>
+          <div
+            class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
+            data-reveal="project-text">
+            <p class="text-caption text-muted uppercase">2024</p>
+            <h3 class="text-3xl/tight font-medium tracking-tight">
+              Laptop Price Finder
+            </h3>
+            <p class="text-muted">
+              Trained a Random Forest machine learning model to estimate
+              laptop prices from hardware specifications and built a full-stack
+              web application around it using Django.
+            </p>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+              <li>Python</li>
+              <li>Random Forest</li>
+              <li>Django</li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-6">
+              <a class="btn btn-brand" href="https://github.com/areeb1562" target="_blank" rel="noreferrer">Source
+                Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- /END Project -->
+      </div>
+    </div>
+  </section>
+  <!-- /END Projects Section -->
+
+  <!-- **** Contact Section **** -->
+  <section id="contact" class="on-dark bg-ink px-6 py-24 text-paper md:px-10 lg:px-16 lg:py-40">
+    <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+      <h2 class="text-caption uppercase lg:col-span-3" data-reveal="section-label">
+        <span class="text-paper/60">(04)</span> Contact
+      </h2>
+      <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+        Have a role, project, or problem worth solving? Let's build.
+      </p>
+      <div class="mt-8 lg:col-span-9 lg:col-start-4" data-reveal="contact-cta">
+        <button type="button" data-gmail-btn class="btn btn-light cursor-pointer text-lg">Get in Touch</button>
+      </div>
+    </div>
+  </section>
+  <!-- /END Contact Section -->
+
+  <!-- **** Footer Section **** -->
+  <!-- Icons: Font Awesome Free by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) -->
+  <footer class="on-dark bg-ink px-6 pb-10 text-paper md:px-10 lg:px-16">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-8 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between">
+      <p class="text-sm text-paper/60">
+        © 2026 -
+        <a class="link-underline text-paper" href="https://github.com/areeb1562" target="_blank" rel="noreferrer">Areeb
+          Basheer</a>
+      </p>
+
+      <div class="flex items-center gap-2">
+        <ul class="flex gap-1">
+          <li>
+            <a class="flex size-11 items-center justify-center text-paper/60 transition-colors hover:text-paper"
+              href="https://www.linkedin.com/in/areeb-basheer/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg class="size-5" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="flex size-11 items-center justify-center text-paper/60 transition-colors hover:text-paper"
+              href="https://github.com/areeb1562" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg class="size-5" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <a class="flex size-11 items-center justify-center rounded-full border border-paper/15 transition-colors hover:border-paper"
+          href="#top" aria-label="Back to top">
+          <svg class="size-4" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+            <path
+              d="M201.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 173.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <!-- /END Footer Section -->
+
+  <!-- **** Contact Message Modal **** -->
+  <div id="contactModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 p-4 backdrop-blur-xs sm:p-6" role="dialog"
+    aria-modal="true" aria-labelledby="contactModalTitle" data-lenis-prevent>
+    <div id="contactModalBox"
+      class="retro-paper-grain max-h-[92dvh] w-full max-w-2xl overflow-y-auto border border-line text-ink shadow-2xl">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between border-b border-ink/20 bg-placeholder/70 px-6 py-4">
+        <span class="text-caption font-medium uppercase tracking-widest">Areeb Basheer — Mail</span>
+        <div class="flex items-center gap-4">
+          <button type="button" id="clearDraftBtn"
+            class="link-underline cursor-pointer text-xs uppercase tracking-wider text-muted hover:text-ink">
+            Clear draft
+          </button>
+          <button type="button" id="closeContactModalBtn"
+            class="cursor-pointer border border-line px-2.5 py-1 text-xs uppercase tracking-wider transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            aria-label="Close message window">
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Body -->
+      <form id="contactForm" class="space-y-4 p-6">
+        <div>
+          <h2 id="contactModalTitle" class="font-serif text-3xl leading-tight font-light tracking-[-0.02em]">
+            New message
+          </h2>
+          <p class="mt-1 text-sm text-muted">
+            A little hello, a project idea, or something on your mind.
+          </p>
+        </div>
+
+        <div class="grid gap-3 pt-2 text-sm sm:grid-cols-12 sm:items-center">
+          <label class="text-caption text-muted uppercase sm:col-span-3">To</label>
+          <div class="border border-line bg-placeholder/60 px-3.5 py-2.5 text-ink sm:col-span-9">
+            Areeb Basheer
+          </div>
+
+          <label for="msgName" class="text-caption text-muted uppercase sm:col-span-3">Your name</label>
+          <input id="msgName" name="name" type="text" required placeholder="Your name"
+            class="border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none sm:col-span-9" />
+
+          <label for="msgEmail" class="text-caption text-muted uppercase sm:col-span-3">Your email</label>
+          <input id="msgEmail" name="email" type="email" required placeholder="you@example.com"
+            class="border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none sm:col-span-9" />
+
+          <label for="msgSubject" class="text-caption text-muted uppercase sm:col-span-3">Subject</label>
+          <input id="msgSubject" name="subject" type="text" required placeholder="What's on your mind?"
+            class="border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none sm:col-span-9" />
+        </div>
+
+        <div class="pt-1">
+          <div class="mb-1.5 flex items-center justify-between text-caption text-muted uppercase">
+            <label for="msgBody">Message</label>
+            <span id="msgCharCount" class="tabular-nums">0 / 5000</span>
+          </div>
+          <textarea id="msgBody" name="message" rows="5" maxlength="5000" required placeholder="Hi Areeb..."
+            class="w-full resize-y border border-line bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+          <p id="contactStatus" class="text-xs text-muted">
+            Ready to send — drafts stay in this browser.
+          </p>
+          <button type="submit" id="sendMsgBtn" class="btn btn-brand cursor-pointer text-sm">
+            Send message
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
