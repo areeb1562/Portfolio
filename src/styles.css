@@ -123,7 +123,6 @@
 }
 
 @layer components {
-
   /*
     Pill button: on hover its colors invert, filling from the bottom up.
     Each variant sets --btn-bg and --btn-fg.

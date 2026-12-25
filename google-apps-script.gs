@@ -25,7 +25,10 @@ function buildEmailHtml({ name, email, subject, message, timestamp }) {
   const safeSubject = escapeHtml(subject);
   const safeTime = escapeHtml(timestamp);
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
-  const preheader = escapeHtml(`From ${name} (${email}) — ${message}`).slice(0, 140);
+  const preheader = escapeHtml(`From ${name} (${email}) — ${message}`).slice(
+    0,
+    140,
+  );
 
   return `
 <!doctype html>

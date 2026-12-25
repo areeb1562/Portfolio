@@ -3,7 +3,8 @@ import initScrollAnimations from "./scripts/scrollAnimations";
 import { reveals, motion, smoothScroll } from "./data/animationConfig";
 
 // Paste your deployed Google Apps Script Web App URL here (see google-apps-script.gs)
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6Pe0rqbg-FBTrTS9GEpCn0CoIjHl2ODzpDKU0DTwo0fLYhgSRkckQdLEHRXEplw04/exec";
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbz6Pe0rqbg-FBTrTS9GEpCn0CoIjHl2ODzpDKU0DTwo0fLYhgSRkckQdLEHRXEplw04/exec";
 
 if ("scrollRestoration" in history) {
   history.scrollRestoration = "manual";
@@ -55,9 +56,18 @@ function runPreloaderThenReveal() {
     e.preventDefault();
     e.stopImmediatePropagation();
   };
-  window.addEventListener("wheel", blockScroll, { capture: true, passive: false });
-  window.addEventListener("touchmove", blockScroll, { capture: true, passive: false });
-  window.addEventListener("keydown", blockScroll, { capture: true, passive: false });
+  window.addEventListener("wheel", blockScroll, {
+    capture: true,
+    passive: false,
+  });
+  window.addEventListener("touchmove", blockScroll, {
+    capture: true,
+    passive: false,
+  });
+  window.addEventListener("keydown", blockScroll, {
+    capture: true,
+    passive: false,
+  });
 
   // Keep hero image hidden until the full-screen zoom-out lands on it.
   heroBox.removeAttribute("data-reveal");
@@ -72,7 +82,8 @@ function runPreloaderThenReveal() {
   const zoomImg = document.createElement("img");
   zoomImg.src = heroImg.currentSrc || heroImg.src;
   zoomImg.alt = "";
-  zoomImg.style.cssText = "width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;";
+  zoomImg.style.cssText =
+    "width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;";
   zoomStage.appendChild(zoomImg);
   document.body.appendChild(zoomStage);
 
@@ -126,7 +137,9 @@ function runPreloaderThenReveal() {
           window.scrollTo(0, 0);
           document.documentElement.classList.remove("is-preloading");
           window.removeEventListener("wheel", blockScroll, { capture: true });
-          window.removeEventListener("touchmove", blockScroll, { capture: true });
+          window.removeEventListener("touchmove", blockScroll, {
+            capture: true,
+          });
           window.removeEventListener("keydown", blockScroll, { capture: true });
         },
       });
@@ -210,7 +223,11 @@ function openContactModal() {
 }
 
 function closeContactModal() {
-  if (!contactModal || !contactModalBox || contactModal.classList.contains("hidden")) {
+  if (
+    !contactModal ||
+    !contactModalBox ||
+    contactModal.classList.contains("hidden")
+  ) {
     return;
   }
   gsap.killTweensOf([contactModal, contactModalBox]);
@@ -243,7 +260,11 @@ contactModal?.addEventListener("click", (e) => {
 });
 
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && contactModal && !contactModal.classList.contains("hidden")) {
+  if (
+    e.key === "Escape" &&
+    contactModal &&
+    !contactModal.classList.contains("hidden")
+  ) {
     closeContactModal();
   }
 });
@@ -292,21 +313,24 @@ contactForm?.addEventListener("submit", async (e) => {
       const json = await res.json();
       if (!json.ok) throw new Error(json.error || "Send failed");
     } else {
-      const res = await fetch("https://formsubmit.co/ajax/areeb1562@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
+      const res = await fetch(
+        "https://formsubmit.co/ajax/areeb1562@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: msgName.value.trim(),
+            email: msgEmail.value.trim(),
+            _replyto: msgEmail.value.trim(),
+            _subject: `Portfolio Message: ${msgSubject.value.trim()}`,
+            _template: "table",
+            message: msgBody.value.trim(),
+          }),
         },
-        body: JSON.stringify({
-          name: msgName.value.trim(),
-          email: msgEmail.value.trim(),
-          _replyto: msgEmail.value.trim(),
-          _subject: `Portfolio Message: ${msgSubject.value.trim()}`,
-          _template: "table",
-          message: msgBody.value.trim(),
-        }),
-      });
+      );
 
       if (!res.ok) throw new Error("Request failed");
     }
@@ -314,7 +338,8 @@ contactForm?.addEventListener("submit", async (e) => {
     contactForm.reset();
     localStorage.removeItem(DRAFT_KEY);
     if (msgCharCount) msgCharCount.textContent = "0 / 5000";
-    contactStatus.textContent = "Message sent! Areeb will get back to you soon.";
+    contactStatus.textContent =
+      "Message sent! Areeb will get back to you soon.";
   } catch {
     contactStatus.textContent =
       "Could not send right now — you can email areeb1562@gmail.com directly.";
