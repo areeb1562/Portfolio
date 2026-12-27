@@ -544,6 +544,31 @@ function closeProjectModal() {
   isProjectModalAnimating = true;
   const startRect = projectModalImageBox.getBoundingClientRect();
   const endRect = sourceBox.getBoundingClientRect();
+
+  // If the user scrolled the modal image completely off-screen, do a clean fade close
+  const imageOffscreen =
+    startRect.bottom <= 0 || startRect.top >= window.innerHeight;
+  if (imageOffscreen) {
+    gsap.set(sourceBox, { autoAlpha: 1 });
+    gsap.to([projectModalBox, projectModal], {
+      autoAlpha: 0,
+      y: 16,
+      duration: 0.28,
+      ease: "power2.in",
+      onComplete: () => {
+        projectModal.classList.add("hidden");
+        projectModal.classList.remove("flex");
+        gsap.set([projectModalBox, projectModalImageBox, ...bodyItems], {
+          clearProps: "opacity,visibility,transform,clipPath",
+        });
+        document.documentElement.style.overflow = "";
+        activeProjectSourceBox = null;
+        isProjectModalAnimating = false;
+      },
+    });
+    return;
+  }
+
   const { clone: flyingClone } = createFlyingImageClone(imgSrc, startRect);
   gsap.set(projectModalImageBox, { autoAlpha: 0 });
 
