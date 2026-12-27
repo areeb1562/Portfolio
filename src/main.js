@@ -263,11 +263,11 @@ const PROJECTS = {
       "Cross-service broadcast groups combine chats into one view, one thread, or one-to-many sends.",
       "Optional AI auto-reply bot (Claude, OpenAI, Gemini, or local Ollama) with instant answers, cached prompts, daily token caps, and human handoff alerts.",
     ],
-    sourceUrl: "https://github.com/areeb1562",
+    sourceUrl: null,
   },
   dock: {
     index: "02",
-    year: "2025",
+    year: "2026",
     title: "Smart Control Dock",
     tags: ["Flutter", ".NET", "Desktop"],
     description:
@@ -308,7 +308,7 @@ const PROJECTS = {
       "Detects toxicity categories including threats, insults, and hate speech.",
       "Ships with an interactive Gradio web interface for testing live text inputs.",
     ],
-    sourceUrl: "https://github.com/areeb1562",
+    sourceUrl: null,
   },
   laptop: {
     index: "05",
@@ -322,7 +322,7 @@ const PROJECTS = {
       "Uses a trained Random Forest regression pipeline for accurate estimates.",
       "Deployed inside a clean Django web app with form validation and instant results.",
     ],
-    sourceUrl: "https://github.com/areeb1562",
+    sourceUrl: null,
   },
 };
 
@@ -338,6 +338,7 @@ const projectModalDesc = document.getElementById("projectModalDesc");
 const projectModalHighlights = document.getElementById(
   "projectModalHighlights",
 );
+const projectModalFooter = document.getElementById("projectModalFooter");
 const projectModalSourceBtn = document.getElementById("projectModalSourceBtn");
 const closeProjectModalBtn = document.getElementById("closeProjectModalBtn");
 
@@ -381,7 +382,17 @@ function openProjectModal(projectId, triggerBtn) {
   projectModalDesc.textContent = data.description;
   projectModalImage.src = imgSrc;
   projectModalImage.alt = `${data.title} screenshot`;
-  projectModalSourceBtn.setAttribute("data-open-url", data.sourceUrl);
+  if (projectModalFooter) {
+    if (data.sourceUrl) {
+      projectModalSourceBtn.setAttribute("data-open-url", data.sourceUrl);
+      projectModalFooter.classList.remove("hidden");
+      projectModalFooter.classList.add("flex");
+    } else {
+      projectModalSourceBtn.removeAttribute("data-open-url");
+      projectModalFooter.classList.add("hidden");
+      projectModalFooter.classList.remove("flex");
+    }
+  }
 
   projectModalTags.innerHTML = "";
   data.tags.forEach((tag) => {
@@ -404,7 +415,9 @@ function openProjectModal(projectId, triggerBtn) {
   });
 
   const bodyItems = projectModalBody
-    ? Array.from(projectModalBody.children)
+    ? Array.from(projectModalBody.children).filter(
+        (el) => !el.classList.contains("hidden"),
+      )
     : [];
 
   // Lock page scroll & mount modal in its final layout first so targetRect is exact
@@ -529,7 +542,9 @@ function closeProjectModal() {
   const sourceBox = activeProjectSourceBox;
   const imgSrc = projectModalImage?.currentSrc || projectModalImage?.src || "";
   const bodyItems = projectModalBody
-    ? Array.from(projectModalBody.children)
+    ? Array.from(projectModalBody.children).filter(
+        (el) => !el.classList.contains("hidden"),
+      )
     : [];
 
   if (prefersReduced || !sourceBox || !imgSrc) {
