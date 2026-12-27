@@ -249,6 +249,331 @@ function closeContactModal() {
   });
 }
 
+const PROJECTS = {
+  chat: {
+    index: "01",
+    year: "2025",
+    title: "Unified Multi-Platform Chat Application",
+    tags: ["WhatsApp", "Telegram", "Instagram", "Facebook"],
+    description:
+      "Built a single messaging application connecting WhatsApp, Instagram, Telegram, and Facebook so all messages can be read and answered in one unified place.",
+    highlights: [
+      "Brings conversations from four messaging platforms into one consistent inbox.",
+      "Eliminates switching between separate apps to track and reply to incoming messages.",
+      "Designed for fast daily reading, triaging, and responding from a single workspace.",
+    ],
+    sourceUrl: "https://github.com/areeb1562",
+  },
+  dock: {
+    index: "02",
+    year: "2025",
+    title: "Smart Control Dock",
+    tags: ["Flutter", ".NET", "Desktop"],
+    description:
+      "Created a desktop companion dock that lets an Android device control per-app PC volume, monitor brightness, and quick desktop shortcuts seamlessly.",
+    highlights: [
+      "Connects an Android phone as a touch control surface for a Windows PC.",
+      "Adjusts per-application volume levels and monitor brightness in real time.",
+      "Provides quick-access desktop shortcuts with a .NET backend and Flutter client.",
+    ],
+    sourceUrl: "https://github.com/areeb1562/DeskDock",
+  },
+  tv: {
+    index: "03",
+    year: "2026",
+    title: "Big TV Mode",
+    tags: ["Flutter", "SQLite", "Windows"],
+    description:
+      "Built a Windows desktop interface for controlling and browsing a PC and opening any file on the system with gamepad navigation, also working as a launcher for Steam, Epic, and emulator games with SQLite storage.",
+    highlights: [
+      "Full-screen TV-friendly interface built for comfortable couch and gamepad control.",
+      "Browse PC directories and open any file directly from the interface.",
+      "Launches Steam, Epic, and emulator titles with local SQLite library storage.",
+      "Custom covers, favorites, play-count tracking, and drag-and-drop ordering.",
+    ],
+    sourceUrl: "https://github.com/areeb1562/Nebula-Launcher",
+  },
+  toxic: {
+    index: "04",
+    year: "2024",
+    title: "Comment Toxicity Finder",
+    tags: ["Python", "Bi-LSTM", "Deep Learning", "Gradio"],
+    description:
+      "Trained a Bi-LSTM deep learning model to flag toxic comments, threats, insults, and hate speech, paired with an interactive web interface built using Gradio.",
+    highlights: [
+      "Uses a Bidirectional LSTM neural network for multi-label comment classification.",
+      "Detects toxicity categories including threats, insults, and hate speech.",
+      "Ships with an interactive Gradio web interface for testing live text inputs.",
+    ],
+    sourceUrl: "https://github.com/areeb1562",
+  },
+  laptop: {
+    index: "05",
+    year: "2024",
+    title: "Laptop Price Finder",
+    tags: ["Python", "Random Forest", "Django"],
+    description:
+      "Trained a Random Forest machine learning model to estimate laptop prices from hardware specifications and built a full-stack web application around it using Django.",
+    highlights: [
+      "Predicts laptop prices from CPU, RAM, storage, GPU, and display specifications.",
+      "Uses a trained Random Forest regression pipeline for accurate estimates.",
+      "Deployed inside a clean Django web app with form validation and instant results.",
+    ],
+    sourceUrl: "https://github.com/areeb1562",
+  },
+};
+
+const projectModal = document.getElementById("projectModal");
+const projectModalBox = document.getElementById("projectModalBox");
+const projectModalMeta = document.getElementById("projectModalMeta");
+const projectModalImageBox = document.getElementById("projectModalImageBox");
+const projectModalImage = document.getElementById("projectModalImage");
+const projectModalBody = document.getElementById("projectModalBody");
+const projectModalTitle = document.getElementById("projectModalTitle");
+const projectModalTags = document.getElementById("projectModalTags");
+const projectModalDesc = document.getElementById("projectModalDesc");
+const projectModalHighlights = document.getElementById(
+  "projectModalHighlights",
+);
+const projectModalSourceBtn = document.getElementById("projectModalSourceBtn");
+const closeProjectModalBtn = document.getElementById("closeProjectModalBtn");
+const projectModalCloseFooterBtn = document.getElementById(
+  "projectModalCloseFooterBtn",
+);
+
+let activeProjectSourceBox = null;
+let isProjectModalAnimating = false;
+
+function createFlyingImageClone(src, rect) {
+  const clone = document.createElement("div");
+  clone.className = "retro-grain";
+  clone.style.cssText = `position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;height:${rect.height}px;z-index:70;overflow:hidden;background:#e6dcde;pointer-events:none;`;
+
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = "";
+  img.style.cssText =
+    "width:100%;height:100%;object-fit:cover;object-position:center;display:block;";
+  clone.appendChild(img);
+  document.body.appendChild(clone);
+  return clone;
+}
+
+function openProjectModal(projectId, triggerBtn) {
+  const data = PROJECTS[projectId];
+  const article = triggerBtn.closest("article");
+  const sourceBox = article?.querySelector('[data-reveal="project-image"]');
+  const sourceImg = sourceBox?.querySelector("img");
+  if (!data || !projectModal || !projectModalBox || isProjectModalAnimating) {
+    return;
+  }
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  const imgSrc = sourceImg?.currentSrc || sourceImg?.src || "";
+  activeProjectSourceBox = sourceBox || null;
+
+  // Populate modal content
+  projectModalMeta.textContent = `(${data.index}) — ${data.year}`;
+  projectModalTitle.textContent = data.title;
+  projectModalDesc.textContent = data.description;
+  projectModalImage.src = imgSrc;
+  projectModalImage.alt = `${data.title} screenshot`;
+  projectModalSourceBtn.setAttribute("data-open-url", data.sourceUrl);
+
+  projectModalTags.innerHTML = "";
+  data.tags.forEach((tag) => {
+    const li = document.createElement("li");
+    li.textContent = tag;
+    projectModalTags.appendChild(li);
+  });
+
+  projectModalHighlights.innerHTML = "";
+  data.highlights.forEach((point) => {
+    const li = document.createElement("li");
+    li.className = "flex items-start gap-3";
+    const dash = document.createElement("span");
+    dash.className = "mt-[0.65em] h-px w-3 shrink-0 bg-ink/50";
+    dash.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.textContent = point;
+    li.append(dash, text);
+    projectModalHighlights.appendChild(li);
+  });
+
+  // Reset modal scroll & lock page scroll
+  projectModalBox.scrollTop = 0;
+  document.documentElement.style.overflow = "hidden";
+  projectModal.classList.remove("hidden");
+  projectModal.classList.add("flex");
+
+  if (prefersReduced || !sourceBox || !imgSrc) {
+    gsap.set(
+      [projectModal, projectModalBox, projectModalImageBox, projectModalBody],
+      {
+        autoAlpha: 1,
+        clearProps: "transform,clipPath",
+      },
+    );
+    closeProjectModalBtn?.focus();
+    return;
+  }
+
+  isProjectModalAnimating = true;
+  const sourceRect = sourceBox.getBoundingClientRect();
+
+  // Measure target rect while modal is laid out but invisible
+  gsap.set(projectModal, { autoAlpha: 0 });
+  gsap.set(projectModalBox, { autoAlpha: 0, y: 0, clearProps: "transform" });
+  gsap.set(projectModalImageBox, { autoAlpha: 0 });
+  gsap.set(projectModalBody, { autoAlpha: 0, y: 18 });
+
+  // Force layout read for exact destination coordinates
+  const targetRect = projectModalImageBox.getBoundingClientRect();
+
+  const flyingClone = createFlyingImageClone(imgSrc, sourceRect);
+  gsap.set(sourceBox, { autoAlpha: 0 });
+
+  const tl = gsap.timeline({
+    onComplete: () => {
+      gsap.set(projectModalImageBox, { autoAlpha: 1 });
+      flyingClone.remove();
+      isProjectModalAnimating = false;
+      closeProjectModalBtn?.focus();
+    },
+  });
+
+  tl.to(projectModal, {
+    autoAlpha: 1,
+    duration: 0.35,
+    ease: "power2.out",
+  })
+    .to(
+      projectModalBox,
+      {
+        autoAlpha: 1,
+        duration: 0.35,
+        ease: "power2.out",
+      },
+      "<",
+    )
+    .to(
+      flyingClone,
+      {
+        top: targetRect.top,
+        left: targetRect.left,
+        width: targetRect.width,
+        height: targetRect.height,
+        duration: 0.75,
+        ease: "expo.inOut",
+      },
+      "<",
+    )
+    .to(
+      projectModalBody,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.5,
+        ease: "expo.out",
+        clearProps: "transform",
+      },
+      "-=0.35",
+    );
+}
+
+function closeProjectModal() {
+  if (
+    !projectModal ||
+    !projectModalBox ||
+    projectModal.classList.contains("hidden") ||
+    isProjectModalAnimating
+  ) {
+    return;
+  }
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  const sourceBox = activeProjectSourceBox;
+  const imgSrc = projectModalImage?.currentSrc || projectModalImage?.src || "";
+
+  if (prefersReduced || !sourceBox || !imgSrc) {
+    if (sourceBox) gsap.set(sourceBox, { autoAlpha: 1 });
+    projectModal.classList.add("hidden");
+    projectModal.classList.remove("flex");
+    document.documentElement.style.overflow = "";
+    activeProjectSourceBox = null;
+    return;
+  }
+
+  isProjectModalAnimating = true;
+  const startRect = projectModalImageBox.getBoundingClientRect();
+  const endRect = sourceBox.getBoundingClientRect();
+  const flyingClone = createFlyingImageClone(imgSrc, startRect);
+  gsap.set(projectModalImageBox, { autoAlpha: 0 });
+
+  const tl = gsap.timeline({
+    onComplete: () => {
+      gsap.set(sourceBox, { autoAlpha: 1 });
+      flyingClone.remove();
+      projectModal.classList.add("hidden");
+      projectModal.classList.remove("flex");
+      gsap.set([projectModalImageBox, projectModalBody], {
+        clearProps: "opacity,visibility,transform",
+      });
+      document.documentElement.style.overflow = "";
+      activeProjectSourceBox = null;
+      isProjectModalAnimating = false;
+    },
+  });
+
+  tl.to(projectModalBody, {
+    autoAlpha: 0,
+    y: 12,
+    duration: 0.2,
+    ease: "power2.in",
+  })
+    .to(
+      [projectModalBox, projectModal],
+      {
+        autoAlpha: 0,
+        duration: 0.28,
+        ease: "power2.in",
+      },
+      "<0.05",
+    )
+    .to(
+      flyingClone,
+      {
+        top: endRect.top,
+        left: endRect.left,
+        width: endRect.width,
+        height: endRect.height,
+        duration: 0.6,
+        ease: "expo.inOut",
+      },
+      "<",
+    );
+}
+
+document.querySelectorAll("[data-project-trigger]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const id = btn.getAttribute("data-project-trigger");
+    if (id) openProjectModal(id, btn);
+  });
+});
+
+closeProjectModalBtn?.addEventListener("click", closeProjectModal);
+projectModalCloseFooterBtn?.addEventListener("click", closeProjectModal);
+
+projectModal?.addEventListener("click", (e) => {
+  if (e.target === projectModal) closeProjectModal();
+});
+
 document.querySelectorAll("[data-gmail-btn]").forEach((btn) => {
   btn.addEventListener("click", openContactModal);
 });
@@ -273,11 +598,10 @@ contactModal?.addEventListener("click", (e) => {
 });
 
 window.addEventListener("keydown", (e) => {
-  if (
-    e.key === "Escape" &&
-    contactModal &&
-    !contactModal.classList.contains("hidden")
-  ) {
+  if (e.key !== "Escape") return;
+  if (projectModal && !projectModal.classList.contains("hidden")) {
+    closeProjectModal();
+  } else if (contactModal && !contactModal.classList.contains("hidden")) {
     closeContactModal();
   }
 });
