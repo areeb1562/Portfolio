@@ -1,6 +1,4 @@
-# AREEB BASHEER
-
-Data Science · Data Analysis · ERP · Software Development
+# Portfolio
 
 Personal portfolio website — **[areeb1562.github.io/Portfolio](https://areeb1562.github.io/Portfolio/)**
 
