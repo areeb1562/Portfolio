@@ -254,11 +254,11 @@ const PROJECTS = {
     index: "01",
     year: "2026",
     title: "Unified Multi-Platform Chat Application",
-    tags: ["WhatsApp", "Telegram", "Discord", "Desktop"],
+    tags: ["WhatsApp", "Telegram", "Facebook", "Instagram", "TikTok"],
     description:
-      "Multi-account desktop inbox and encrypted permanent local archive linking WhatsApp and personal Telegram accounts via QR code alongside Discord bots — complete with cross-service broadcast groups and an optional AI auto-reply bot.",
+      "Multi-account desktop inbox and encrypted permanent local archive connecting WhatsApp, Telegram, Facebook, Instagram, and TikTok — complete with cross-service broadcast groups and an optional AI auto-reply bot.",
     highlights: [
-      "Links WhatsApp and real personal Telegram accounts (MTProto) via QR scan, plus Discord bots.",
+      "Brings WhatsApp, Telegram, Facebook, Instagram, and TikTok conversations into one unified desktop inbox.",
       "Stores messages, media, call records, and sessions in an encrypted local archive.",
       "Cross-service broadcast groups combine chats into one view, one thread, or one-to-many sends.",
       "Optional AI auto-reply bot (Claude, OpenAI, Gemini, or local Ollama) with instant answers, cached prompts, daily token caps, and human handoff alerts.",
