@@ -252,15 +252,16 @@ function closeContactModal() {
 const PROJECTS = {
   chat: {
     index: "01",
-    year: "2025",
+    year: "2026",
     title: "Unified Multi-Platform Chat Application",
-    tags: ["WhatsApp", "Telegram", "Instagram", "Facebook"],
+    tags: ["WhatsApp", "Telegram", "Discord", "Desktop"],
     description:
-      "Built a single messaging application connecting WhatsApp, Instagram, Telegram, and Facebook so all messages can be read and answered in one unified place.",
+      "Multi-account desktop inbox and encrypted permanent local archive linking WhatsApp and personal Telegram accounts via QR code alongside Discord bots — complete with cross-service broadcast groups and an optional AI auto-reply bot.",
     highlights: [
-      "Brings conversations from four messaging platforms into one consistent inbox.",
-      "Eliminates switching between separate apps to track and reply to incoming messages.",
-      "Designed for fast daily reading, triaging, and responding from a single workspace.",
+      "Links WhatsApp and real personal Telegram accounts (MTProto) via QR scan, plus Discord bots.",
+      "Stores messages, media, call records, and sessions in an encrypted local archive.",
+      "Cross-service broadcast groups combine chats into one view, one thread, or one-to-many sends.",
+      "Optional AI auto-reply bot (Claude, OpenAI, Gemini, or local Ollama) with instant answers, cached prompts, daily token caps, and human handoff alerts.",
     ],
     sourceUrl: "https://github.com/areeb1562",
   },
@@ -270,11 +271,13 @@ const PROJECTS = {
     title: "Smart Control Dock",
     tags: ["Flutter", ".NET", "Desktop"],
     description:
-      "Created a desktop companion dock that lets an Android device control per-app PC volume, monitor brightness, and quick desktop shortcuts seamlessly.",
+      "Turns a spare Android phone into a Wi-Fi desk control screen for Windows PC — controlling volume, monitor brightness, media playback, quick-launch apps, mouse/keyboard, and power from under your monitor.",
     highlights: [
-      "Connects an Android phone as a touch control surface for a Windows PC.",
-      "Adjusts per-application volume levels and monitor brightness in real time.",
-      "Provides quick-access desktop shortcuts with a .NET backend and Flutter client.",
+      "Per-app and master volume mixer plus brightness control for laptop and external monitors.",
+      "Live music and media controls with album art, playback controls, shuffle, repeat, and scrubbing.",
+      "One-tap quick launch for pinned apps with green running-state indicators.",
+      "Wireless trackpad, keyboard, power actions (lock, sleep, restart, shut down), OLED-safe standby clock, themes, and PIN lock.",
+      "Fast local Wi-Fi pairing by PC discovery, QR code scan, or IP and 6-digit PIN.",
     ],
     sourceUrl: "https://github.com/areeb1562/DeskDock",
   },
@@ -286,10 +289,10 @@ const PROJECTS = {
     description:
       "Built a Windows desktop interface for controlling and browsing a PC and opening any file on the system with gamepad navigation, also working as a launcher for Steam, Epic, and emulator games with SQLite storage.",
     highlights: [
-      "Full-screen TV-friendly interface built for comfortable couch and gamepad control.",
-      "Browse PC directories and open any file directly from the interface.",
-      "Launches Steam, Epic, and emulator titles with local SQLite library storage.",
-      "Custom covers, favorites, play-count tracking, and drag-and-drop ordering.",
+      "Fullscreen widescreen carousel interface navigated with a gamepad, keyboard (arrows/WASD), or mouse (F11 fullscreen).",
+      "Browse PC directories and open any file on the system, plus launch Steam, Epic, and emulator titles from one place.",
+      "Organize items with drag-and-drop reordering, custom backgrounds, covers, cards, logos, and metadata.",
+      "Includes a customizable profile card drawer and runs completely offline using local SQLite storage.",
     ],
     sourceUrl: "https://github.com/areeb1562/Nebula-Launcher",
   },
