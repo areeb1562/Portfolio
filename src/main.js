@@ -353,10 +353,10 @@ function createFlyingImageClone(src, rect) {
   img.src = src;
   img.alt = "";
   img.style.cssText =
-    "width:100%;height:100%;object-fit:cover;object-position:center;display:block;";
+    "width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform-origin:center;";
   clone.appendChild(img);
   document.body.appendChild(clone);
-  return clone;
+  return { clone, img };
 }
 
 function openProjectModal(projectId, triggerBtn) {
@@ -403,7 +403,11 @@ function openProjectModal(projectId, triggerBtn) {
     projectModalHighlights.appendChild(li);
   });
 
-  // Reset modal scroll & lock page scroll
+  const bodyItems = projectModalBody
+    ? Array.from(projectModalBody.children)
+    : [];
+
+  // Lock page scroll & mount modal in its final layout first so targetRect is exact
   projectModalBox.scrollTop = 0;
   document.documentElement.style.overflow = "hidden";
   projectModal.classList.remove("hidden");
@@ -411,7 +415,7 @@ function openProjectModal(projectId, triggerBtn) {
 
   if (prefersReduced || !sourceBox || !imgSrc) {
     gsap.set(
-      [projectModal, projectModalBox, projectModalImageBox, projectModalBody],
+      [projectModal, projectModalBox, projectModalImageBox, ...bodyItems],
       {
         autoAlpha: 1,
         clearProps: "transform,clipPath",
@@ -424,18 +428,25 @@ function openProjectModal(projectId, triggerBtn) {
   isProjectModalAnimating = true;
   const sourceRect = sourceBox.getBoundingClientRect();
 
-  // Measure target rect while modal is laid out but invisible
+  // Measure target rect at resting state (no transform applied yet)
   gsap.set(projectModal, { autoAlpha: 0 });
-  gsap.set(projectModalBox, { autoAlpha: 0, y: 0, clearProps: "transform" });
+  gsap.set(projectModalBox, {
+    autoAlpha: 0,
+    y: 0,
+    scale: 1,
+    clearProps: "transform,clipPath",
+  });
   gsap.set(projectModalImageBox, { autoAlpha: 0 });
-  gsap.set(projectModalBody, { autoAlpha: 0, y: 18 });
+  gsap.set(bodyItems, { autoAlpha: 0, y: 18 });
 
-  // Force layout read for exact destination coordinates
   const targetRect = projectModalImageBox.getBoundingClientRect();
-
-  const flyingClone = createFlyingImageClone(imgSrc, sourceRect);
+  const { clone: flyingClone, img: flyingImg } = createFlyingImageClone(
+    imgSrc,
+    sourceRect,
+  );
   gsap.set(sourceBox, { autoAlpha: 0 });
 
+  // Unified entrance: card rises & unfolds in lockstep with the flying image
   const tl = gsap.timeline({
     onComplete: () => {
       gsap.set(projectModalImageBox, { autoAlpha: 1 });
@@ -447,15 +458,25 @@ function openProjectModal(projectId, triggerBtn) {
 
   tl.to(projectModal, {
     autoAlpha: 1,
-    duration: 0.35,
+    duration: 0.45,
     ease: "power2.out",
   })
-    .to(
+    .fromTo(
       projectModalBox,
       {
+        autoAlpha: 0,
+        y: 36,
+        scale: 0.96,
+        clipPath: "inset(6% 0% 0% 0%)",
+      },
+      {
         autoAlpha: 1,
-        duration: 0.35,
-        ease: "power2.out",
+        y: 0,
+        scale: 1,
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.72,
+        ease: "expo.out",
+        clearProps: "clipPath,transform",
       },
       "<",
     )
@@ -466,21 +487,28 @@ function openProjectModal(projectId, triggerBtn) {
         left: targetRect.left,
         width: targetRect.width,
         height: targetRect.height,
-        duration: 0.75,
-        ease: "expo.inOut",
+        duration: 0.72,
+        ease: "expo.out",
       },
       "<",
     )
+    .fromTo(
+      flyingImg,
+      { scale: 1.05 },
+      { scale: 1, duration: 0.72, ease: "expo.out" },
+      "<",
+    )
     .to(
-      projectModalBody,
+      bodyItems,
       {
         autoAlpha: 1,
         y: 0,
         duration: 0.5,
+        stagger: 0.055,
         ease: "expo.out",
         clearProps: "transform",
       },
-      "-=0.35",
+      "-=0.42",
     );
 }
 
@@ -500,6 +528,9 @@ function closeProjectModal() {
 
   const sourceBox = activeProjectSourceBox;
   const imgSrc = projectModalImage?.currentSrc || projectModalImage?.src || "";
+  const bodyItems = projectModalBody
+    ? Array.from(projectModalBody.children)
+    : [];
 
   if (prefersReduced || !sourceBox || !imgSrc) {
     if (sourceBox) gsap.set(sourceBox, { autoAlpha: 1 });
@@ -513,17 +544,18 @@ function closeProjectModal() {
   isProjectModalAnimating = true;
   const startRect = projectModalImageBox.getBoundingClientRect();
   const endRect = sourceBox.getBoundingClientRect();
-  const flyingClone = createFlyingImageClone(imgSrc, startRect);
+  const { clone: flyingClone } = createFlyingImageClone(imgSrc, startRect);
   gsap.set(projectModalImageBox, { autoAlpha: 0 });
 
+  // Unified exit: card softens & folds back as the image returns home
   const tl = gsap.timeline({
     onComplete: () => {
       gsap.set(sourceBox, { autoAlpha: 1 });
       flyingClone.remove();
       projectModal.classList.add("hidden");
       projectModal.classList.remove("flex");
-      gsap.set([projectModalImageBox, projectModalBody], {
-        clearProps: "opacity,visibility,transform",
+      gsap.set([projectModalBox, projectModalImageBox, ...bodyItems], {
+        clearProps: "opacity,visibility,transform,clipPath",
       });
       document.documentElement.style.overflow = "";
       activeProjectSourceBox = null;
@@ -531,20 +563,32 @@ function closeProjectModal() {
     },
   });
 
-  tl.to(projectModalBody, {
+  tl.to(bodyItems, {
     autoAlpha: 0,
-    y: 12,
-    duration: 0.2,
+    y: 10,
+    duration: 0.18,
+    stagger: 0.02,
     ease: "power2.in",
   })
     .to(
-      [projectModalBox, projectModal],
+      projectModalBox,
       {
         autoAlpha: 0,
-        duration: 0.28,
-        ease: "power2.in",
+        y: 22,
+        scale: 0.97,
+        duration: 0.42,
+        ease: "expo.inOut",
       },
-      "<0.05",
+      "<0.04",
+    )
+    .to(
+      projectModal,
+      {
+        autoAlpha: 0,
+        duration: 0.42,
+        ease: "expo.inOut",
+      },
+      "<",
     )
     .to(
       flyingClone,
@@ -553,7 +597,7 @@ function closeProjectModal() {
         left: endRect.left,
         width: endRect.width,
         height: endRect.height,
-        duration: 0.6,
+        duration: 0.54,
         ease: "expo.inOut",
       },
       "<",
