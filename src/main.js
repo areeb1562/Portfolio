@@ -337,9 +337,6 @@ const projectModalHighlights = document.getElementById(
 );
 const projectModalSourceBtn = document.getElementById("projectModalSourceBtn");
 const closeProjectModalBtn = document.getElementById("closeProjectModalBtn");
-const projectModalCloseFooterBtn = document.getElementById(
-  "projectModalCloseFooterBtn",
-);
 
 let activeProjectSourceBox = null;
 let isProjectModalAnimating = false;
@@ -637,7 +634,6 @@ document.querySelectorAll("[data-project-trigger]").forEach((btn) => {
 });
 
 closeProjectModalBtn?.addEventListener("click", closeProjectModal);
-projectModalCloseFooterBtn?.addEventListener("click", closeProjectModal);
 
 projectModal?.addEventListener("click", (e) => {
   if (e.target === projectModal) closeProjectModal();
