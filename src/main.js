@@ -348,16 +348,26 @@ let isProjectModalAnimating = false;
 function createFlyingImageClone(src, rect) {
   const clone = document.createElement("div");
   clone.className = "retro-grain";
-  clone.style.cssText = `position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;height:${rect.height}px;z-index:70;overflow:hidden;background:#e6dcde;pointer-events:none;`;
+  clone.style.cssText = `position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;height:${rect.height}px;z-index:70;overflow:hidden;background:#111111;pointer-events:none;`;
 
   const img = document.createElement("img");
   img.src = src;
   img.alt = "";
   img.style.cssText =
     "width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform-origin:center;";
-  clone.appendChild(img);
+
+  // Smooth blur + bottom gradient scrim attached directly to the flying image
+  const blurLayer = document.createElement("div");
+  blurLayer.style.cssText =
+    "position:absolute;inset:auto 0 0 0;height:60%;z-index:10;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to top, black 25%, transparent 100%);mask-image:linear-gradient(to top, black 25%, transparent 100%);opacity:0;";
+
+  const scrimLayer = document.createElement("div");
+  scrimLayer.style.cssText =
+    "position:absolute;inset:auto 0 0 0;height:75%;z-index:10;pointer-events:none;background:linear-gradient(to top, rgba(17,17,17,0.9), rgba(17,17,17,0.45), transparent);opacity:0;";
+
+  clone.append(img, blurLayer, scrimLayer);
   document.body.appendChild(clone);
-  return { clone, img };
+  return { clone, img, blurLayer, scrimLayer };
 }
 
 function openProjectModal(projectId, triggerBtn) {
@@ -453,16 +463,35 @@ function openProjectModal(projectId, triggerBtn) {
   gsap.set(bodyItems, { autoAlpha: 0, y: 18 });
 
   const targetRect = projectModalImageBox.getBoundingClientRect();
-  const { clone: flyingClone, img: flyingImg } = createFlyingImageClone(
-    imgSrc,
-    sourceRect,
-  );
+  const {
+    clone: flyingClone,
+    img: flyingImg,
+    blurLayer,
+    scrimLayer,
+  } = createFlyingImageClone(imgSrc, sourceRect);
+  const imageTextOverlay = document.getElementById("projectModalImageText");
+  let flyingText = null;
+  if (imageTextOverlay) {
+    gsap.set(imageTextOverlay, { autoAlpha: 0 });
+    flyingText = imageTextOverlay.cloneNode(true);
+    flyingText.removeAttribute("id");
+    flyingText.style.visibility = "visible";
+    flyingText.style.opacity = "0";
+    flyingText.style.transform = "translateY(14px)";
+    flyingClone.appendChild(flyingText);
+  }
   gsap.set(sourceBox, { autoAlpha: 0 });
 
-  // Unified entrance: card rises & unfolds in lockstep with the flying image
+  // Unified entrance: card rises, image glides, blur, gradient & ALL text enter together
   const tl = gsap.timeline({
     onComplete: () => {
       gsap.set(projectModalImageBox, { autoAlpha: 1 });
+      if (imageTextOverlay) {
+        gsap.set(imageTextOverlay, {
+          autoAlpha: 1,
+          clearProps: "transform",
+        });
+      }
       flyingClone.remove();
       isProjectModalAnimating = false;
       closeProjectModalBtn?.focus();
@@ -512,12 +541,21 @@ function openProjectModal(projectId, triggerBtn) {
       "<",
     )
     .to(
-      bodyItems,
+      [blurLayer, scrimLayer],
+      {
+        opacity: 1,
+        duration: 0.58,
+        ease: "power2.out",
+      },
+      "<0.12",
+    )
+    .to(
+      flyingText ? [flyingText, ...bodyItems] : bodyItems,
       {
         autoAlpha: 1,
         y: 0,
         duration: 0.5,
-        stagger: 0.055,
+        stagger: 0.04,
         ease: "expo.out",
         clearProps: "transform",
       },
@@ -584,10 +622,15 @@ function closeProjectModal() {
     return;
   }
 
-  const { clone: flyingClone } = createFlyingImageClone(imgSrc, startRect);
+  const {
+    clone: flyingClone,
+    blurLayer,
+    scrimLayer,
+  } = createFlyingImageClone(imgSrc, startRect);
+  gsap.set([blurLayer, scrimLayer], { opacity: 1 });
   gsap.set(projectModalImageBox, { autoAlpha: 0 });
 
-  // Unified exit: card softens & folds back as the image returns home
+  // Unified exit: blur & gradient dissolve smoothly as the image returns home
   const tl = gsap.timeline({
     onComplete: () => {
       gsap.set(sourceBox, { autoAlpha: 1 });
@@ -610,6 +653,15 @@ function closeProjectModal() {
     stagger: 0.02,
     ease: "power2.in",
   })
+    .to(
+      [blurLayer, scrimLayer],
+      {
+        opacity: 0,
+        duration: 0.4,
+        ease: "power2.inOut",
+      },
+      "<",
+    )
     .to(
       projectModalBox,
       {
