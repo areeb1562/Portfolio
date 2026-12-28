@@ -713,11 +713,11 @@ document.querySelectorAll("[data-gmail-btn]").forEach((btn) => {
   btn.addEventListener("click", openContactModal);
 });
 
-document.querySelectorAll("[data-open-url]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const url = btn.getAttribute("data-open-url");
-    if (url) window.open(url, "_blank", "noopener,noreferrer");
-  });
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest?.("[data-open-url]");
+  if (!btn) return;
+  const url = btn.getAttribute("data-open-url");
+  if (url) window.open(url, "_blank", "noopener,noreferrer");
 });
 
 document.querySelectorAll("[data-scroll-top]").forEach((btn) => {
